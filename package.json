@@ -1,0 +1,20 @@
+{
+  "name": "patch-runbook",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline maintenance window and rollback checklist generator for @netopsweekly.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "check:external": "node scripts/check-no-external.mjs",
+    "check:brand": "node scripts/check-brand.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}

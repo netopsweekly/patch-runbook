@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Free offline maintenance window and rollback checklist generator for Cisco, FortiGate, PAN-OS, Windows Server / IIS and VMware. Runs 100% in your browser. By @netopsweekly." />
+    <title>patch-runbook — Maintenance Window &amp; Rollback Checklist Generator | @netopsweekly</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="top no-print">
+      <div class="hero">
+        <p class="brand">patch-runbook · @netopsweekly</p>
+        <h1 data-i18n="app.title"></h1>
+        <p class="sub" data-i18n="app.subtitle"></p>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="btn-download-offline" class="secondary" data-i18n="btn.downloadOffline"></button>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" id="lang-en" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" id="lang-zh" data-lang="zh-TW" aria-pressed="false">繁體中文</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="banner no-print" role="note" data-i18n="banner.privacy"></div>
+
+    <main>
+      <section class="panel setup no-print" aria-labelledby="h-vendors">
+        <h2 id="h-vendors" data-i18n="vendors.title"></h2>
+        <p class="hint" data-i18n="vendors.hint"></p>
+        <div id="vendor-list" class="vendors"></div>
+      </section>
+
+      <section class="panel setup no-print" aria-labelledby="h-meta">
+        <div class="panel-head">
+          <h2 id="h-meta" data-i18n="meta.title"></h2>
+          <div class="row tight">
+            <button type="button" id="btn-example" class="secondary" data-i18n="btn.example"></button>
+            <button type="button" id="btn-reset" data-i18n="btn.reset"></button>
+          </div>
+        </div>
+        <div class="meta-grid">
+          <label class="field"><span data-i18n="meta.changeId"></span>
+            <input type="text" id="meta-changeId" data-meta="changeId" autocomplete="off" data-i18n-ph="meta.changeId.ph" /></label>
+          <label class="field"><span data-i18n="meta.titleField"></span>
+            <input type="text" id="meta-title" data-meta="title" autocomplete="off" data-i18n-ph="meta.titleField.ph" /></label>
+          <label class="field"><span data-i18n="meta.start"></span>
+            <input type="text" id="meta-start" data-meta="start" autocomplete="off" data-i18n-ph="meta.start.ph" /></label>
+          <label class="field"><span data-i18n="meta.end"></span>
+            <input type="text" id="meta-end" data-meta="end" autocomplete="off" data-i18n-ph="meta.end.ph" /></label>
+          <label class="field"><span data-i18n="meta.downtime"></span>
+            <input type="text" id="meta-downtime" data-meta="downtime" autocomplete="off" data-i18n-ph="meta.downtime.ph" /></label>
+          <label class="field cutoff-field"><span data-i18n="meta.cutoff"></span>
+            <input type="text" id="meta-cutoff" data-meta="cutoff" autocomplete="off" data-i18n-ph="meta.cutoff.ph" /></label>
+        </div>
+        <p class="hint" data-i18n="meta.tzNote"></p>
+      </section>
+
+      <section class="toolbar no-print" aria-label="Runbook actions">
+        <div class="progress-wrap">
+          <div class="progress-label"><span data-i18n="progress.overall"></span> <strong id="progress-text">0 / 0</strong></div>
+          <div class="progress" role="progressbar" id="progress-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="row tight actions">
+          <button type="button" id="btn-copy-md" class="primary" data-i18n="btn.copyMd"></button>
+          <button type="button" id="btn-download-md" class="secondary" data-i18n="btn.downloadMd"></button>
+          <button type="button" id="btn-print" class="secondary" data-i18n="btn.print"></button>
+          <button type="button" id="btn-show-hidden" class="secondary" hidden data-i18n="btn.showHidden"></button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <article id="runbook" class="runbook" aria-live="off"></article>
+
+      <details class="panel md-preview no-print">
+        <summary data-i18n="md.preview"></summary>
+        <pre id="md-preview" tabindex="0"></pre>
+      </details>
+
+      <aside class="cta-box no-print" aria-label="@netopsweekly">
+        <p class="cta-text"><a id="link-sibling" href="https://net-redact.pages.dev" target="_blank" rel="noopener noreferrer" data-i18n="footer.sibling"></a></p>
+        <a id="cta-subscribe" class="cta-btn" href="https://netopsweekly.substack.com/subscribe?utm_source=patch-runbook&amp;utm_medium=tool" target="_blank" rel="noopener noreferrer" data-i18n="cta.button"></a>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p class="footer-brand">patch-runbook · @netopsweekly</p>
+      <p class="footer-disclaimer" data-i18n="footer.disclaimer"></p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

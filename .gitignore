@@ -1,0 +1,27 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.log
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets
+.env
+.env.*
+
+# Deploy archive (duplicate of cf-pages-deploy/)
+cf-pages-deploy.zip
+
+# Local QA artifacts
+verify/
+verify-*.png
+verify-print.pdf
+
+# Internal development notes (not part of the public release)
+CLAUDE.md
+SPEC.md
