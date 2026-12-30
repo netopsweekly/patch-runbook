@@ -31,6 +31,10 @@ function applyStatic(): void {
   document.querySelectorAll<HTMLInputElement>('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh ?? ''); });
   $('lang-en').setAttribute('aria-pressed', String(state.lang === 'en'));
   $('lang-zh').setAttribute('aria-pressed', String(state.lang === 'zh-TW'));
+  // 訂閱導流依介面語言切換：繁中 → 方格子中文沙龍；英文 → Substack。
+  const isZh = state.lang === 'zh-TW';
+  $('cta-subscribe').hidden = isZh;
+  $('cta-subscribe-zh').hidden = !isZh;
   const hidden = $('btn-show-hidden');
   const n = hiddenCount(state);
   hidden.hidden = n === 0;

@@ -16,6 +16,7 @@ const NAMESPACE_ALLOWLIST = [
 // 僅允許使用者主動點擊的純外部連結（必須位於 <a ... href="..."> 且不觸發任何自動請求）。
 const OUTBOUND_LINK_ALLOWLIST = [
   'https://netopsweekly.substack.com/subscribe?utm_source=patch-runbook&utm_medium=tool',
+  'https://vocus.cc/salon/netopsweekly',
   'https://net-redact.pages.dev',
 ];
 
